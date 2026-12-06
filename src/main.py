@@ -1,9 +1,25 @@
-import textnode
+import logging
+import argparse
+from copy_dir import copy_dir
+from generate_page import generate_page
+
+logger = logging.getLogger(__name__)
 
 def main():
-    node1 = textnode.TextNode("Hello, World!", textnode.TextType.BOLD)
-    print(repr(node1))
-    node2 = textnode.TextNode("Click here", textnode.TextType.LINK, url="https://example.com")
-    print(repr(node2))
+    parser = argparse.ArgumentParser(description="Build the static site.")
+    parser.add_argument("-v", "--verbose", action="store_true", help="log each file copied")
+    args = parser.parse_args()
+    
+    logging.basicConfig(
+        level=logging.INFO if args.verbose else logging.WARNING,
+        format="%(levelname)s %(name)s: %(message)s",
+    )
 
-main()
+    copy_dir("./static", "./public")
+
+    # generate a page from content/index.md using template.html and write it to public/index.html.
+    generate_page("./content/index.md", "./template.html", "./public/index.html")
+
+if __name__ == "__main__":
+	main()
+

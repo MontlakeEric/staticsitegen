@@ -5,7 +5,7 @@ class LeafNode(HTMLNode):
         super().__init__(tag, value, children=[], props=props)
 
     def to_html(self) -> str:
-        if not self.value:
+        if self.value is None:
             raise ValueError("LeafNode must have a value to render")
         if not self.tag:
             return self.value

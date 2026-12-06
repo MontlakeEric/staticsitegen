@@ -1,5 +1,5 @@
 import unittest
-from extract_blocks import markdown_to_blocks
+from extract_blocks import markdown_to_blocks, extract_title
 
 class TestExtractBlocks(unittest.TestCase):
 
@@ -102,6 +102,42 @@ This is the same paragraph on a new line
         markdown = "   Paragraph one.   \n\n   Paragraph two.   "
         expected_blocks = ["Paragraph one.", "Paragraph two."]
         self.assertEqual(markdown_to_blocks(markdown), expected_blocks)
+
+    # write some tests for extract_title() here:
+    def test_extract_title_with_title(self):
+        markdown = "# This is the title\n\nThis is a paragraph."
+        expected_title = "This is the title"
+        self.assertEqual(extract_title(markdown), expected_title)
+
+    def test_extract_title_without_title(self):
+        markdown = "This is a paragraph.\n\nThis is another paragraph."
+        with self.assertRaises(ValueError):
+            extract_title(markdown)
+
+    def test_extract_title_with_empty_markdown(self):
+        markdown = ""
+        with self.assertRaises(ValueError):
+            extract_title(markdown)
+
+    def test_extract_title_with_only_whitespace(self):
+        markdown = "   \n\n  "
+        with self.assertRaises(ValueError):
+            extract_title(markdown)
+
+    def test_extract_title_with_multiple_titles(self):
+        markdown = "# Title 1\n\n# Title 2\n\nThis is a paragraph."
+        expected_title = "Title 1"
+        self.assertEqual(extract_title(markdown), expected_title)
+
+    def test_extract_title_with_title_and_whitespace(self):
+        markdown = "   # This is the title   \n\nThis is a paragraph."
+        expected_title = "This is the title"
+        self.assertEqual(extract_title(markdown), expected_title)
+
+    def test_extract_title_with_h2_heading_first(self):
+        markdown = "## This is an H2 heading\n\nThis is a paragraph.\n\n# This is the title"
+        expected_title = "This is the title"
+        self.assertEqual(extract_title(markdown), expected_title)
 
 if __name__ == "__main__":
     unittest.main()

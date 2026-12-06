@@ -17,7 +17,11 @@ class TestLeafNode(unittest.TestCase):
         self.assertEqual(node.to_html(), "Hello, world!")
 
     def test_leaf_to_html_empty_value(self):
-        node = LeafNode("p", "")
+        node = LeafNode("img", "")
+        self.assertEqual(node.to_html(), "<img></img>")
+
+    def test_leaf_to_html_None_value(self):
+        node = LeafNode("img", None)
         with self.assertRaises(ValueError):
             node.to_html()
 
